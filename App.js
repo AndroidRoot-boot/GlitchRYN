@@ -20,6 +20,7 @@ function ActionButton({ title, onPress, danger = false, wide = false }) {
 
 export default function App() {
   const [tab, setTab] = useState("CONTROL");
+  const [profile, setProfile] = useState("GLITCHRYN");
   const [target, setTarget] = useState(targets[0]);
   const [status, setStatus] = useState("SYSTEM READY");
   const [coords, setCoords] = useState("0, 100, 0");
@@ -46,6 +47,25 @@ export default function App() {
             <Text style={styles.version}>PRIVATE SANDBOX  •  v1.0</Text>
           </View>
           <View style={styles.live}><View style={styles.dot} /><Text style={styles.liveText}>LOCAL DEMO</Text></View>
+        </View>
+
+        <View style={styles.profilePanel}>
+          <Text style={styles.profileHeading}>INTERFACE PROFILE</Text>
+          <View style={styles.profileSwitch}>
+            {["GLITCHRYN", "DELTA"].map((name) => (
+              <Pressable key={name} onPress={() => { setProfile(name); simulate(name + " VISUAL PROFILE SELECTED"); }}
+                style={[styles.profileButton, profile === name && styles.profileButtonActive]}>
+                <Text style={[styles.profileButtonText, profile === name && styles.profileButtonTextActive]}>{name}</Text>
+              </Pressable>
+            ))}
+          </View>
+          <View style={[styles.profilePreview, profile === "GLITCHRYN" ? styles.glitchPreview : styles.deltaPreview]}>
+            <Text style={styles.profileName}>{profile}</Text>
+            <Text style={styles.profileDescription}>
+              {profile === "GLITCHRYN" ? "EXPANDED LAYOUT • LARGE CONTROL PANEL" : "COMPACT VISUAL PRESET • DEMO ONLY"}
+            </Text>
+            <Text style={styles.profileFootnote}>Visual profile only — does not launch or connect to an executor.</Text>
+          </View>
         </View>
 
         <View style={styles.avatarCard}>
@@ -150,6 +170,19 @@ const styles = StyleSheet.create({
   live: { flexDirection: "row", alignItems: "center", backgroundColor: "#19191F", paddingHorizontal: 10, paddingVertical: 8, borderRadius: 20 },
   dot: { width: 7, height: 7, borderRadius: 5, backgroundColor: "#54E38E", marginRight: 7 },
   liveText: { color: "#D8D8DE", fontSize: 9, fontWeight: "800" },
+  profilePanel: { backgroundColor: "#15151C", borderColor: "#393943", borderWidth: 1, borderRadius: 16, padding: 14, marginBottom: 14 },
+  profileHeading: { color: "#FF6971", fontSize: 10, fontWeight: "900", letterSpacing: 1.5, marginBottom: 10 },
+  profileSwitch: { flexDirection: "row", backgroundColor: "#09090D", borderRadius: 10, padding: 4, marginBottom: 10 },
+  profileButton: { flex: 1, alignItems: "center", paddingVertical: 11, borderRadius: 8 },
+  profileButtonActive: { backgroundColor: "#49131A", borderWidth: 1, borderColor: "#A72B35" },
+  profileButtonText: { color: "#85858F", fontSize: 11, fontWeight: "900" },
+  profileButtonTextActive: { color: "#FF6971" },
+  profilePreview: { backgroundColor: "#211116", borderRadius: 11, padding: 14, justifyContent: "center", borderWidth: 1, borderColor: "#70202A" },
+  glitchPreview: { minHeight: 174 },
+  deltaPreview: { minHeight: 112, backgroundColor: "#17171E", borderColor: "#393943" },
+  profileName: { color: "#FFFFFF", fontSize: 20, fontWeight: "900", letterSpacing: 1 },
+  profileDescription: { color: "#FF6971", fontSize: 10, fontWeight: "900", marginTop: 8 },
+  profileFootnote: { color: "#92929D", fontSize: 9, marginTop: 9 },
   avatarCard: { backgroundColor: "#15151C", borderColor: "#292932", borderWidth: 1, borderRadius: 18, padding: 16, flexDirection: "row", alignItems: "center", marginBottom: 14 },
   avatar: { width: 78, height: 100, alignItems: "center", justifyContent: "center", marginRight: 16 },
   avatarHead: { width: 37, height: 37, backgroundColor: "#B51D29", borderRadius: 9, borderWidth: 2, borderColor: "#FF4652", justifyContent: "center", alignItems: "center" },
