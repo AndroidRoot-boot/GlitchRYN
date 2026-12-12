@@ -30,11 +30,26 @@ jobs:
       - name: Generate Android project
         run: npx expo prebuild --platform android --non-interactive
 
-      - name: Build release APK with embedded JavaScript bundle
+      - name: Build release APK with retry for Maven rate limits
         working-directory: android
+        shell: bash
         run: |
           chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon
+          set -o pipefail
+          for attempt in 1 2 3; do
+            echo "Gradle build attempt ${attempt}/3"
+            if ./gradlew assembleRelease --no-daemon 2>&1 | tee /tmp/gradle-build.log; then
+              exit 0
+            fi
+            if grep -qE '429|Too Many Requests' /tmp/gradle-build.log && [ "$attempt" -lt 3 ]; then
+              echo "Maven returned HTTP 429. Waiting 30 seconds before retry..."
+              sleep 30
+            else
+              echo "Build failed for a reason other than a retryable Maven rate limit, or all retries were used."
+              exit 1
+            fi
+          done
+          exit 1
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
