@@ -14,7 +14,8 @@ A Roblox-inspired visual sandbox companion for Android. This app is a standalone
 1. Open the **Actions** tab in this repository.
 2. Select **Build Android APK**.
 3. Run the workflow with **Run workflow** (or push a commit).
-4. Open the completed run and download the **GlitchRYN-debug-apk** artifact.
-5. The APK is a debug build for testing; it is not a Play Store release.
+4. Wait for the workflow to finish successfully.
+5. Open the completed run and download **GlitchRYN-release-apk** from Artifacts.
+6. Install the release APK on Android. This build includes the JavaScript bundle and does not need Metro running.
 
 All player/target actions are local visual simulations in a mock environment only.
