@@ -1,0 +1,16 @@
+{
+  "expo": {
+    "name": "GlitchRYN(1)",
+    "slug": "glitchryn",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "android": {
+      "package": "com.androidrootboot.glitchryn",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#09090D"
+      }
+    }
+  }
+}
